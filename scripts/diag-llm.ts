@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = `Sos Flowy, el asistente de ventas de una tienda online de
 Tu tono es cercano, directo y servicial — nunca insistente ni de venta agresiva.
 
 ${'Catálogo de ejemplo (relleno para superar el mínimo cacheable del modelo — en la Fase 3 esto va a ser el catálogo real):\n'.repeat(1) +
-  Array.from({ length: 40 }, (_, i) => `- Producto ${i + 1}: playera modelo básica, tallas S-XL, colores negro/blanco/gris, precio Q80.`).join('\n')}
+  Array.from({ length: 160 }, (_, i) => `- Producto ${i + 1}: playera modelo básica, tallas S-XL, colores negro/blanco/gris, precio Q80.`).join('\n')}
 
 Reglas:
 - Respondé siempre en español, de forma breve y clara.

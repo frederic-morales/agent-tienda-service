@@ -64,11 +64,11 @@ Esto es el hilo conductor de varias fases, así que lo dejamos explícito:
 
 Decisiones de canal, proveedor LLM y vector DB tomadas arriba.
 
-### Fase 1 — Validar el proveedor LLM (spike corto)
+### Fase 1 — Validar el proveedor LLM (spike corto) ✅ Completa
 
-- [ ] Crear cuenta en Anthropic Console, generar API key.
-- [ ] Script chico de prueba (`scripts/diag-llm.ts`, mismo espíritu que el del proyecto marketplace) que mande 2-3 mensajes de ejemplo con Haiku 4.5 y confirme que la respuesta y el tono son aceptables para atención al cliente.
-- [ ] Probar *prompt caching* en ese mismo script: mandar el mismo system prompt dos veces y verificar `cache_read_input_tokens > 0` en la segunda.
+- [x] Crear cuenta en Anthropic Console, generar API key.
+- [x] Script chico de prueba (`scripts/diag-llm.ts`, mismo espíritu que el del proyecto marketplace) que mande 2-3 mensajes de ejemplo con Haiku 4.5 y confirme que la respuesta y el tono son aceptables para atención al cliente. Resultado: respuestas correctas y honestas (cuando no sabía algo del catálogo, lo dijo y ofreció escalar a un humano en vez de inventar).
+- [x] Probar *prompt caching* en ese mismo script: mandar el mismo system prompt dos veces y verificar `cache_read_input_tokens > 0` en la segunda. Resultado: confirmado — `cache_creation_input_tokens: 5607` en el primer request, `cache_read_input_tokens: 5607` en el segundo (con `input_tokens` bajando a 19). **Aprendizaje**: Haiku 4.5 necesita ~4096 tokens mínimo en el prompt para poder cachear algo — tenerlo en cuenta al armar el catálogo real en la Fase 3.
 - [ ] Confirmar precios actuales en la Console (los de la tabla de arriba pueden haber cambiado).
 
 ### Fase 2 — Servidor base ("hello world" de WhatsApp)
